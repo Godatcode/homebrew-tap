@@ -12,7 +12,7 @@ import pathlib
 import re
 import sys
 
-REPO = "Godatcode/Praesidio"
+REPO = "Godatcode/praesidio-releases"
 TARGETS = [
     "aarch64-apple-darwin",
     "x86_64-apple-darwin",

@@ -28,7 +28,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh api repos/Godatcode/Praesidio/releases/latest --jq .tag_name)
+          tag=$(gh api repos/Godatcode/praesidio-releases/releases/latest --jq .tag_name)
           echo "Latest release: $tag"
           echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
 
@@ -37,7 +37,7 @@ jobs:
           VERSION: ${{ steps.latest.outputs.version }}
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/SHA256SUMS" \
-            "https://github.com/Godatcode/Praesidio/releases/download/v$VERSION/SHA256SUMS"
+            "https://github.com/Godatcode/praesidio-releases/releases/download/v$VERSION/SHA256SUMS"
           python3 .github/scripts/update_formula.py Formula/praesidio.rb "$VERSION" "$RUNNER_TEMP/SHA256SUMS"
           if git diff --quiet; then
             echo "Formula already points at $VERSION."

@@ -1,6 +1,6 @@
 # Godatcode Homebrew tap
 
-Homebrew formulae for [Praesidio](https://github.com/Godatcode/Praesidio), a
+Homebrew formulae for [Praesidio](https://www.praesidio.live/), a
 security layer for MCP (Model Context Protocol) servers.
 
 ## Install
@@ -22,7 +22,7 @@ brew install praesidio
 
 Works on macOS (Apple silicon, Intel) and Linux (x86_64, aarch64). The
 formula installs the prebuilt binary from
-[Praesidio's GitHub Releases](https://github.com/Godatcode/Praesidio/releases),
+[praesidio-releases](https://github.com/Godatcode/praesidio-releases/releases),
 checked against the release's SHA-256 checksums.
 
 Upgrade with `brew upgrade praesidio`. Uninstall with
