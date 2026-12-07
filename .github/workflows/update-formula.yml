@@ -1,0 +1,76 @@
+name: Update formula
+
+# Points Formula/praesidio.rb at the latest Praesidio release. Uses only this
+# repository's GITHUB_TOKEN; Praesidio's release assets are public.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Latest Praesidio release
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh api repos/Godatcode/Praesidio/releases/latest --jq .tag_name)
+          echo "Latest release: $tag"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Rewrite the formula from SHA256SUMS
+        env:
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/SHA256SUMS" \
+            "https://github.com/Godatcode/Praesidio/releases/download/v$VERSION/SHA256SUMS"
+          python3 .github/scripts/update_formula.py Formula/praesidio.rb "$VERSION" "$RUNNER_TEMP/SHA256SUMS"
+          if git diff --quiet; then
+            echo "Formula already points at $VERSION."
+          else
+            git diff
+          fi
+
+      - name: Commit
+        id: commit
+        env:
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: |
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "praesidio $VERSION"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Install, test and audit the new formula (Linux x86_64 binary) before
+      # publishing it. The tap is cloned from this checkout, commit included.
+      - name: Test with Homebrew
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          brew tap godatcode/tap "$GITHUB_WORKSPACE"
+          brew install godatcode/tap/praesidio
+          praesidio --version
+          brew test godatcode/tap/praesidio
+          brew audit --strict --online godatcode/tap/praesidio
+
+      - name: Push
+        if: steps.commit.outputs.changed == 'true'
+        run: git push origin HEAD:main

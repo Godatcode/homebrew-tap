@@ -1,0 +1,35 @@
+name: Test
+
+# Install, test and audit the formula on macOS and Linux for every push and
+# pull request. (Commits pushed by the update workflow don't trigger this; it
+# runs the same checks before pushing.)
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  formula:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, test and audit
+        run: |
+          if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+            eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+          fi
+          brew tap godatcode/tap "$GITHUB_WORKSPACE"
+          brew install godatcode/tap/praesidio
+          praesidio --version
+          brew test godatcode/tap/praesidio
+          brew audit --strict --online godatcode/tap/praesidio
+          brew style godatcode/tap
