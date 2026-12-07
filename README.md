@@ -16,7 +16,7 @@ it yourself:
 
 ```sh
 brew tap godatcode/tap
-brew trust --formula godatcode/tap/praesidio   # Homebrew 7 and later
+brew trust --formula godatcode/tap/praesidio   # on Homebrew versions with `brew trust`
 brew install praesidio
 ```
 
