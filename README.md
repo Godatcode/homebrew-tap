@@ -9,10 +9,14 @@ security layer for MCP (Model Context Protocol) servers.
 brew install godatcode/tap/praesidio
 ```
 
-Or tap first, then install by name:
+Or tap first, then install by name. Recent Homebrew versions only load
+formulae from third-party taps you trust; naming the tap in
+`brew install godatcode/tap/praesidio` does that for you, but here you trust
+it yourself:
 
 ```sh
 brew tap godatcode/tap
+brew trust --formula godatcode/tap/praesidio   # Homebrew 7 and later
 brew install praesidio
 ```
 
