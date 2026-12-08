@@ -13,23 +13,23 @@ class Praesidio < Formula
   # below from each new release's SHA256SUMS.
   on_macos do
     on_arm do
-      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.0/praesidio-0.3.0-aarch64-apple-darwin.tar.gz"
-      sha256 "880cbc9e59f90946695efa74b8509d854cdbf3b7d4437fa826c9f594290ab932"
+      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.1/praesidio-0.3.1-aarch64-apple-darwin.tar.gz"
+      sha256 "36eda9486b68a51e7e96b68fe6275176e662a7343636e073adb0d1042981edc0"
     end
     on_intel do
-      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.0/praesidio-0.3.0-x86_64-apple-darwin.tar.gz"
-      sha256 "5aeb0898530359db6ce901b34265e2004be10df2e3d71cd540858d343a9cbeb6"
+      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.1/praesidio-0.3.1-x86_64-apple-darwin.tar.gz"
+      sha256 "694dad0417733425786516a9f0f42ec657de042f0b68ccfe8977fe7e25dfebed"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.0/praesidio-0.3.0-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "f86fccff6f4d3dc76056e2e2e9e41b205e2d6007d02203e83ef7967b82dc8c9c"
+      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.1/praesidio-0.3.1-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "2fcc6c3222f5c4ad14c7f3571a4f1412c4916fdc06732d81ca088a120fae5193"
     end
     on_intel do
-      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.0/praesidio-0.3.0-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "93c62b5bef5170635d16135e746457f2b2a932b696f0b9fdb7ec060a0ca74ebf"
+      url "https://github.com/Godatcode/praesidio-releases/releases/download/v0.3.1/praesidio-0.3.1-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "ff9a7b6c66e1aa5a363b0027b1813aecea7e5f6dd52b5b26efeafb13ab70915c"
     end
   end
 
